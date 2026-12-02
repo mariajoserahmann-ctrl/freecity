@@ -1,0 +1,6 @@
+{
+  "name": "Cercanía 1km · Flutter LBS Studio",
+  "description": "Prototipo interactivo LBS con radio estricto de 1 km, filtros de cultura gratuita y WiFi libre, enrutamiento peatonal OSRM y código fuente completo en Flutter/Dart.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

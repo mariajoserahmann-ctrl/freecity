@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>freecity</title>
+    <meta name="description" content="Prototipo interactivo LBS con radio estricto de 2 km, filtros de cultura gratuita, asociaciones culturales, WiFi libre y baños gratuitos, enrutamiento peatonal OSRM y código fuente completo en Flutter/Dart." />
+    <meta property="og:title" content="freecity" />
+    <meta property="og:description" content="Prototipo interactivo LBS con radio estricto de 2 km, filtros de cultura gratuita, asociaciones culturales, WiFi libre y baños gratuitos, enrutamiento peatonal OSRM y código fuente completo en Flutter/Dart." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/aistudio/Screenshot_20261123-152354_2_04744975.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/Screenshot_20261123-152354_2_04744975.jpg" />
+    <meta name="theme-color" content="#f2f3fa" />
+    <script>
+      try {
+        if (localStorage.getItem('lowcost_travel_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#f2f3fa] text-[#16182c] dark:bg-black dark:text-slate-100 antialiased transition-colors duration-150">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
