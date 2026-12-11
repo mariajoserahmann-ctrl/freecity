@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Android (se genera en cada build de CI; nunca se versiona)
+android/
+*.keystore
+*.jks
+keystore.properties

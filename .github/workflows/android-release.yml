@@ -1,0 +1,80 @@
+name: Build Android App Bundle (.aab)
+
+# Se ejecuta a mano desde la pestaña "Actions" de GitHub (botón "Run workflow"),
+# y también cada vez que subas cambios a la rama "main".
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+jobs:
+  build-aab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Preparar Java (necesario para Gradle/Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar dependencias del proyecto
+        run: npm install --no-audit --no-fund
+
+      - name: Generar pantalla de respaldo (dist/)
+        run: node scripts/build-offline-shell.cjs
+
+      - name: Añadir la plataforma Android (Capacitor)
+        run: npx cap add android
+
+      - name: Generar iconos y splash screen de Android
+        run: npx capacitor-assets generate --android
+
+      - name: Sincronizar Capacitor con el proyecto Android
+        run: npx cap sync android
+
+      - name: Restaurar el keystore de firma desde el secreto
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+
+      - name: Crear android/keystore.properties desde los secretos
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cat > android/keystore.properties <<EOF
+          storeFile=release.keystore
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          EOF
+
+      - name: Configurar firma y versión en build.gradle
+        run: node scripts/patch-android.cjs
+
+      - name: Dar permisos de ejecución a gradlew
+        run: chmod +x android/gradlew
+
+      - name: Compilar el Android App Bundle (.aab) firmado
+        working-directory: android
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: Subir el .aab como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: freecity-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
