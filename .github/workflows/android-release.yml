@@ -34,7 +34,7 @@ jobs:
           packages: "platform-tools"
 
       - name: Instalar dependencias del proyecto
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Generar pantalla de respaldo (dist/)
         run: node scripts/build-offline-shell.cjs
