@@ -27,6 +27,11 @@ jobs:
 
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # El paquete legacy "tools" ya no existe en el repositorio de Google
+          # (por eso fallaba sdkmanager). Con "platform-tools" alcanza: Gradle
+          # descarga por su cuenta la plataforma/build-tools que necesite.
+          packages: "platform-tools"
 
       - name: Instalar dependencias del proyecto
         run: npm install --no-audit --no-fund
