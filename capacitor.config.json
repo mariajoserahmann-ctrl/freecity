@@ -1,0 +1,13 @@
+{
+  "appId": "com.rahmann.freecity",
+  "appName": "freecity",
+  "webDir": "dist",
+  "server": {
+    "url": "https://cityfree.ai.studio",
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
