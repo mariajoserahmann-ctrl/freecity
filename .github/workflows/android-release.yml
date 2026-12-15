@@ -23,7 +23,9 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          # Capacitor 7 / Android Gradle Plugin recientes necesitan JDK 21
+          # (con 17 fallaba: "error: invalid source release: 21").
+          java-version: 21
 
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v3
